@@ -1,19 +1,20 @@
 # Aperture — KDE Plasma 6 global theme
 
-Pure black, logo orange (`#FF740D`) and logo blue (`#008CD4`). One look for the whole desktop:
-colors, fonts, Plasma style, application style, wallpaper, lock screen, splash, terminal and editor.
+Near-black layered surfaces, warm orange (`#FF7A1A`) and logo blue (`#2AA7EA`). One look for the whole desktop:
+colors, fonts, Plasma style, application style, GTK, wallpaper, lock screen, splash, terminal and editor.
 
 ![preview](assets/preview.png)
 
-*Türkçe özet: Plasma 6 için tam siyah zeminli, turuncu-mavi global tema. Renk şeması, font, Plasma ve Kvantum stili, duvar kâğıdı, animasyonlu kilit ekranı, açılış ekranı, Konsole ve Kate temasını içerir. `./install.sh --apply` ile kurulur.*
+*Türkçe özet: Plasma 6 için katmanlı koyu zeminli, turuncu-mavi global tema. Turuncu çerçeveler kaldırıldı; paneller, pencereler ve GTK kontrolleri düz (borderless) yüzeyler kullanır. Renk şeması, font, Plasma ve Kvantum stili, GTK 3/4 kaplaması, duvar kâğıdı, animasyonlu kilit ekranı, açılış ekranı, Konsole ve Kate temasını içerir. `./install.sh --apply` ile kurulur.*
 
 ## What is inside
 
 | Part | Details |
 |---|---|
-| Color scheme | `Aperture.colors`: `#000000` window and view, orange selection, blue focus and links |
-| Plasma style | opaque black panels, popups and notifications with a thin orange outline |
-| Application style | Kvantum theme `Aperture` (based on KvFlat), visible control borders on black |
+| Color scheme | `Aperture.colors`: `#0B0B0D` window, `#0C0C0F` view, `#FF7A1A` selection, blue focus and links |
+| Plasma style | solid near-black panels, popups and notifications; no outline |
+| Application style | Kvantum theme `Aperture` (based on KvFlat), flat controls with a neutral focus edge |
+| GTK 3 / GTK 4 | flat, borderless solid surfaces with orange accent fills instead of outlines (`gtk/aperture.css`) |
 | Fonts | Noto Sans 10 (UI), Noto Sans Mono 10 (fixed) |
 | Wallpaper | static wallpaper for the desktop, plus an animated wallpaper plugin for the lock screen |
 | Lock screen | `org.aperture.animated`: breathing logo, ripples, glow that drifts from orange to blue |
@@ -51,6 +52,8 @@ installer does not touch it. Open System Settings → Login Screen and press
 
 ## Notes
 
+- `assets/preview.png` is rendered from `assets/preview.html`. Regenerate it with Chromium headless after palette changes.
+- The GTK skin loads from `~/.config/gtk-3.0/gtk.css` and `~/.config/gtk-4.0/gtk.css`. The installer copies `aperture.css` and re-adds the `@import` line when it is missing.
 - The lock screen uses the animated wallpaper plugin. The desktop uses a static image; to animate
   the desktop too, choose **Aperture Animated** under Wallpaper.
 - The animation only changes opacity and scale, so it is light on the CPU.

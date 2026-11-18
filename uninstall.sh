@@ -9,4 +9,10 @@ rm -rf "$data/plasma/desktoptheme/Aperture" "$data/plasma/look-and-feel/Aperture
        "$data/konsole/Aperture.colorscheme" "$data/konsole/aperture-bg.png" \
        "$data/org.kde.syntax-highlighting/themes/Aperture.theme"
 find "$data/icons/hicolor" -name 'aperture-logo.png' -delete 2>/dev/null || true
+for v in gtk-3.0 gtk-4.0; do
+  rm -f "$conf/$v/aperture.css"
+  if [[ -f "$conf/$v/gtk.css" ]]; then
+    sed -i "/@import 'aperture.css';/d" "$conf/$v/gtk.css"
+  fi
+done
 echo "Aperture removed. Switch to another global theme in System Settings."

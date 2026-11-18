@@ -1,0 +1,585 @@
+/*
+ * Aperture GTK skin
+ * Solid, borderless dark surfaces with the Aperture orange accent.
+ * Loaded after colors.css for GTK 3 and GTK 4.
+ */
+
+/* ---- Palette ------------------------------------------------------------ */
+
+@define-color aperture_bg                  #0a0a0c;
+@define-color aperture_view                #101014;
+@define-color aperture_surface             #16161b;
+@define-color aperture_surface_hover       #1e1e25;
+@define-color aperture_surface_active      #27272f;
+@define-color aperture_surface_sunken      #0d0d10;
+@define-color aperture_line                #22222a;
+@define-color aperture_text                #f0f0f2;
+@define-color aperture_text_muted          #a4a4ad;
+@define-color aperture_text_disabled       #5c5c66;
+@define-color aperture_accent              #ff740d;
+@define-color aperture_accent_hover        #ff8f3d;
+@define-color aperture_accent_press        #e06300;
+@define-color aperture_accent_soft         rgba(255, 116, 13, 0.16);
+@define-color aperture_blue                #2aa7ea;
+@define-color aperture_success             #3ddc84;
+@define-color aperture_warning             #ffb020;
+@define-color aperture_error               #ff5a5f;
+@define-color aperture_on_accent           #140a02;
+
+/* Re-point the Breeze palette so bundled rules follow Aperture too. */
+@define-color borders_breeze                          @aperture_line;
+@define-color unfocused_borders_breeze                @aperture_line;
+@define-color insensitive_borders_breeze              #17171c;
+@define-color unfocused_insensitive_borders_breeze    #17171c;
+@define-color theme_bg_color_breeze                   @aperture_bg;
+@define-color theme_unfocused_bg_color_breeze         @aperture_bg;
+@define-color theme_base_color_breeze                 @aperture_view;
+@define-color theme_unfocused_base_color_breeze       @aperture_view;
+@define-color content_view_bg_breeze                  @aperture_view;
+@define-color insensitive_base_color_breeze           @aperture_surface_sunken;
+@define-color insensitive_bg_color_breeze             @aperture_bg;
+@define-color theme_fg_color_breeze                   @aperture_text;
+@define-color theme_unfocused_fg_color_breeze         @aperture_text;
+@define-color theme_text_color_breeze                 @aperture_text;
+@define-color theme_unfocused_text_color_breeze       @aperture_text_muted;
+@define-color theme_button_background_normal_breeze   @aperture_surface;
+@define-color theme_button_background_insensitive_breeze #111116;
+@define-color theme_button_background_backdrop_breeze @aperture_surface;
+@define-color theme_button_foreground_normal_breeze   @aperture_text;
+@define-color theme_button_foreground_insensitive_breeze @aperture_text_disabled;
+@define-color theme_button_foreground_backdrop_breeze @aperture_text;
+@define-color theme_button_foreground_active_breeze   @aperture_text;
+@define-color theme_button_decoration_focus_breeze    @aperture_accent;
+@define-color theme_button_decoration_hover_breeze    @aperture_accent_hover;
+@define-color theme_button_decoration_focus_backdrop_breeze @aperture_accent_soft;
+@define-color theme_button_decoration_hover_backdrop_breeze @aperture_accent_soft;
+@define-color theme_selected_bg_color_breeze          @aperture_accent;
+@define-color theme_selected_fg_color_breeze          @aperture_on_accent;
+@define-color theme_unfocused_selected_bg_color_breeze #2a1a0e;
+@define-color theme_unfocused_selected_bg_color_alt_breeze #2a1a0e;
+@define-color theme_unfocused_selected_fg_color_breeze @aperture_text;
+@define-color theme_hovering_selected_bg_color_breeze @aperture_accent_hover;
+@define-color theme_view_active_decoration_color_breeze @aperture_accent;
+@define-color theme_view_hover_decoration_color_breeze @aperture_accent_hover;
+@define-color theme_header_background_breeze          @aperture_bg;
+@define-color theme_header_background_backdrop_breeze @aperture_bg;
+@define-color theme_header_background_light_breeze    @aperture_bg;
+@define-color theme_header_foreground_breeze          @aperture_text;
+@define-color theme_titlebar_background_breeze        @aperture_bg;
+@define-color theme_titlebar_background_backdrop_breeze @aperture_bg;
+@define-color theme_titlebar_foreground_breeze        @aperture_text;
+@define-color link_color_breeze                       @aperture_blue;
+@define-color link_visited_color_breeze               #7fb6ff;
+@define-color success_color_breeze                    @aperture_success;
+@define-color warning_color_breeze                    @aperture_warning;
+@define-color error_color_breeze                      @aperture_error;
+@define-color tooltip_background_breeze               @aperture_surface;
+@define-color tooltip_border_breeze                   transparent;
+@define-color tooltip_text_breeze                     @aperture_text;
+@define-color insensitive_base_fg_color_breeze        @aperture_text_disabled;
+@define-color insensitive_fg_color_breeze             @aperture_text_disabled;
+@define-color insensitive_selected_bg_color_breeze    @aperture_surface_active;
+@define-color insensitive_selected_fg_color_breeze    @aperture_text_disabled;
+@define-color insensitive_unfocused_bg_color_breeze   @aperture_bg;
+
+/* ---- Windows and headers ------------------------------------------------ */
+
+window,
+.background {
+  background-color: @aperture_bg;
+  color: @aperture_text;
+}
+
+headerbar,
+.titlebar,
+headerbar.titlebar {
+  background-image: none;
+  background-color: @aperture_bg;
+  border: none;
+  border-bottom: 1px solid @aperture_line;
+  box-shadow: none;
+  color: @aperture_text;
+  min-height: 38px;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+  background-color: @aperture_bg;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+headerbar entry,
+headerbar button {
+  border: none;
+  box-shadow: none;
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+
+button,
+button.flat,
+button.image-button,
+button.text-button,
+menubutton > button,
+splitbutton > button,
+modelbutton {
+  background-image: none;
+  background-color: @aperture_surface;
+  background-clip: padding-box;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  color: @aperture_text;
+  border-radius: 9px;
+  padding: 6px 12px;
+  text-shadow: none;
+}
+
+button.flat,
+button.flat:hover:not(:checked):not(:active) {
+  background-color: transparent;
+}
+
+button:hover,
+button.flat:hover,
+menubutton > button:hover,
+modelbutton:hover {
+  background-color: @aperture_surface_hover;
+  border: none;
+  box-shadow: none;
+}
+
+button:active,
+button:checked,
+button.flat:active,
+button.flat:checked,
+modelbutton:active {
+  background-color: @aperture_surface_active;
+  border: none;
+  box-shadow: none;
+}
+
+button:focus,
+button:focus-visible,
+button.flat:focus {
+  background-color: @aperture_surface_hover;
+  border: none;
+  outline: none;
+  box-shadow: inset 0 -2px 0 @aperture_accent;
+}
+
+button:disabled,
+button:disabled:active,
+button:disabled:checked {
+  background-color: #111116;
+  color: @aperture_text_disabled;
+  border: none;
+  box-shadow: none;
+}
+
+button.suggested-action,
+button.flat.suggested-action {
+  background-color: @aperture_accent;
+  background-image: none;
+  color: @aperture_on_accent;
+  border: none;
+  box-shadow: none;
+}
+
+button.suggested-action:hover,
+button.flat.suggested-action:hover {
+  background-color: @aperture_accent_hover;
+}
+
+button.suggested-action:active,
+button.suggested-action:checked {
+  background-color: @aperture_accent_press;
+}
+
+button.destructive-action,
+button.flat.destructive-action {
+  background-color: @aperture_error;
+  background-image: none;
+  color: @aperture_on_accent;
+  border: none;
+  box-shadow: none;
+}
+
+button.destructive-action:hover {
+  background-color: #ff7377;
+}
+
+button.destructive-action:active {
+  background-color: #e04a4f;
+}
+
+button.circular {
+  border-radius: 9999px;
+}
+
+/* ---- Entries and text inputs ------------------------------------------- */
+
+entry,
+spinbutton,
+spinbutton:not(.vertical),
+searchentry,
+textview text,
+textview.view,
+textview,
+list,
+treeview.view,
+.view {
+  background-image: none;
+  background-color: @aperture_view;
+  color: @aperture_text;
+  border: none;
+  border-radius: 9px;
+  box-shadow: none;
+  outline: none;
+}
+
+entry,
+spinbutton:not(.vertical) {
+  min-height: 30px;
+  padding: 5px 10px;
+}
+
+entry:focus,
+entry:focus-within,
+spinbutton:focus,
+searchentry:focus {
+  background-color: @aperture_surface_hover;
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+entry:disabled,
+spinbutton:disabled {
+  background-color: @aperture_surface_sunken;
+  color: @aperture_text_disabled;
+  border: none;
+}
+
+entry selection,
+entry selection:focus,
+textview selection,
+label selection {
+  background-color: @aperture_accent;
+  color: @aperture_on_accent;
+}
+
+entry image,
+entry image.left,
+entry image.right {
+  color: @aperture_text_muted;
+}
+
+entry.error {
+  background-color: rgba(255, 90, 95, 0.18);
+  color: @aperture_text;
+}
+
+entry.warning {
+  background-color: rgba(255, 176, 32, 0.18);
+}
+
+/* ---- Lists, rows and selection ----------------------------------------- */
+
+row,
+list row,
+treeview.view,
+listview {
+  border: none;
+  outline: none;
+}
+
+row:hover,
+list row:hover {
+  background-color: @aperture_surface_hover;
+}
+
+row:selected,
+list row:selected,
+treeview.view:selected,
+.view:selected,
+.view:selected:focus,
+selection {
+  background-color: @aperture_accent;
+  color: @aperture_on_accent;
+  border: none;
+  outline: none;
+}
+
+row:selected label,
+.view:selected label {
+  color: @aperture_on_accent;
+}
+
+/* ---- Checks, radios, switches ------------------------------------------ */
+
+check,
+radio,
+checkbutton check,
+checkbutton radio,
+radiobutton radio {
+  min-width: 16px;
+  min-height: 16px;
+  border: none;
+  box-shadow: none;
+  background-image: none;
+  background-color: @aperture_surface_active;
+  color: @aperture_text;
+}
+
+check:hover,
+radio:hover {
+  background-color: #31313a;
+}
+
+check:checked,
+radio:checked,
+checkbutton check:checked,
+checkbutton radio:checked {
+  background-color: @aperture_accent;
+  color: @aperture_on_accent;
+  border: none;
+}
+
+check:disabled,
+radio:disabled {
+  background-color: #141418;
+}
+
+switch {
+  background-image: none;
+  background-color: @aperture_surface_active;
+  border: none;
+  box-shadow: none;
+  border-radius: 9999px;
+}
+
+switch:checked {
+  background-color: @aperture_accent;
+}
+
+switch slider {
+  background-image: none;
+  background-color: #f4f4f6;
+  border: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  border-radius: 9999px;
+}
+
+switch:disabled {
+  background-color: #141418;
+}
+
+/* ---- Menus, popovers and tooltips -------------------------------------- */
+
+menubar,
+menubar > menuitem,
+menu,
+.menu,
+popover.background,
+popover > contents,
+popover.background > contents {
+  background-image: none;
+  background-color: @aperture_surface;
+  color: @aperture_text;
+  border: none;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+menubar > menuitem:hover,
+menuitem:hover,
+modelbutton:hover {
+  background-color: @aperture_surface_hover;
+  border-radius: 8px;
+  color: @aperture_text;
+}
+
+menuitem:disabled,
+modelbutton:disabled {
+  color: @aperture_text_disabled;
+}
+
+menu separator,
+popover separator,
+separator {
+  background-color: @aperture_line;
+  background-image: none;
+  min-height: 1px;
+  border: none;
+}
+
+tooltip,
+tooltip.background {
+  background-image: none;
+  background-color: @aperture_surface;
+  color: @aperture_text;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  padding: 4px 8px;
+}
+
+/* ---- Notebooks and tab stacks ----------------------------------------- */
+
+notebook,
+notebook > header,
+notebook > header > tabs,
+stackswitcher,
+header.top {
+  background-image: none;
+  background-color: @aperture_bg;
+  border: none;
+  box-shadow: none;
+}
+
+notebook > header > tabs > tab,
+stackswitcher > button {
+  background-image: none;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  color: @aperture_text_muted;
+  border-radius: 8px;
+  padding: 5px 12px;
+}
+
+notebook > header > tabs > tab:hover,
+stackswitcher > button:hover {
+  background-color: @aperture_surface;
+  color: @aperture_text;
+}
+
+notebook > header > tabs > tab:checked,
+notebook > header > tabs > tab:active,
+stackswitcher > button:checked {
+  background-color: @aperture_surface_active;
+  color: @aperture_text;
+  box-shadow: inset 0 -2px 0 @aperture_accent;
+}
+
+/* ---- Scrolling, progress and misc ------------------------------------- */
+
+scrollbar {
+  background-color: transparent;
+  border: none;
+}
+
+scrollbar slider {
+  background-color: #3a3a44;
+  background-image: none;
+  border: none;
+  border-radius: 9999px;
+  min-width: 6px;
+  min-height: 6px;
+}
+
+scrollbar slider:hover {
+  background-color: #4c4c58;
+}
+
+scrollbar slider:active {
+  background-color: @aperture_accent;
+}
+
+progressbar,
+progressbar progress,
+progressbar trough,
+levelbar block {
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 9999px;
+}
+
+progressbar trough,
+levelbar trough {
+  background-color: @aperture_surface_active;
+}
+
+progressbar progress,
+levelbar block.filled,
+levelbar block.high {
+  background-color: @aperture_accent;
+}
+
+levelbar block.low {
+  background-color: @aperture_warning;
+}
+
+levelbar block.full {
+  background-color: @aperture_success;
+}
+
+scale trough {
+  background-image: none;
+  background-color: @aperture_surface_active;
+  border: none;
+  border-radius: 9999px;
+}
+
+scale highlight {
+  background-image: none;
+  background-color: @aperture_accent;
+  border-radius: 9999px;
+}
+
+scale slider {
+  background-image: none;
+  background-color: #f4f4f6;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+link,
+button.link,
+label.link {
+  color: @aperture_blue;
+}
+
+link:hover,
+button.link:hover {
+  color: #56bcf2;
+}
+
+frame,
+.card,
+.view.frame {
+  border: none;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+frame > border,
+.frame {
+  border: 1px solid @aperture_line;
+  border-radius: 12px;
+}
+
+/* ---- Title buttons ----------------------------------------------------- */
+
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 9999px;
+  padding: 4px;
+}
+
+headerbar button.titlebutton:hover,
+.titlebar button.titlebutton:hover {
+  background-color: @aperture_surface_hover;
+}
+
+headerbar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:hover {
+  background-color: @aperture_error;
+}

@@ -29,6 +29,16 @@ for app in zapfast spotifast; do
   fi
 done
 
+# GTK 3 / GTK 4: flat, borderless Aperture skin layered over the generated palette.
+for v in gtk-3.0 gtk-4.0; do
+  mkdir -p "$conf/$v"
+  cp "$here/gtk/aperture.css" "$conf/$v/aperture.css"
+  touch "$conf/$v/gtk.css"
+  if ! grep -q "aperture.css" "$conf/$v/gtk.css"; then
+    printf "\n@import 'aperture.css';\n" >> "$conf/$v/gtk.css"
+  fi
+done
+
 gtk-update-icon-cache -f -t "$data/icons/hicolor" >/dev/null 2>&1 || true
 echo "Aperture installed."
 echo "Chromium: chrome://extensions > Developer mode > Load unpacked > $data/aperture-chromium"
