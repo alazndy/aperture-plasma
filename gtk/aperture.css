@@ -21,6 +21,7 @@
 @define-color aperture_accent_press        #e06300;
 @define-color aperture_accent_soft         rgba(255, 116, 13, 0.16);
 @define-color aperture_blue                #2aa7ea;
+@define-color aperture_on_blue            #04121c;
 @define-color aperture_success             #3ddc84;
 @define-color aperture_warning             #ffb020;
 @define-color aperture_error               #ff5a5f;
@@ -151,11 +152,17 @@ modelbutton:hover {
 }
 
 button:active,
-button:checked,
 button.flat:active,
-button.flat:checked,
 modelbutton:active {
   background-color: @aperture_surface_active;
+  border: none;
+  box-shadow: none;
+}
+
+button:checked,
+button.flat:checked {
+  background-color: @aperture_blue;
+  color: @aperture_on_blue;
   border: none;
   box-shadow: none;
 }
@@ -342,8 +349,8 @@ check:checked,
 radio:checked,
 checkbutton check:checked,
 checkbutton radio:checked {
-  background-color: @aperture_accent;
-  color: @aperture_on_accent;
+  background-color: @aperture_blue;
+  color: @aperture_on_blue;
   border: none;
 }
 
@@ -361,7 +368,7 @@ switch {
 }
 
 switch:checked {
-  background-color: @aperture_accent;
+  background-color: @aperture_blue;
 }
 
 switch slider {
@@ -486,7 +493,7 @@ scrollbar slider:hover {
 }
 
 scrollbar slider:active {
-  background-color: @aperture_accent;
+  background-color: @aperture_blue;
 }
 
 progressbar,
@@ -507,7 +514,7 @@ levelbar trough {
 progressbar progress,
 levelbar block.filled,
 levelbar block.high {
-  background-color: @aperture_accent;
+  background-color: @aperture_blue;
 }
 
 levelbar block.low {
@@ -527,7 +534,7 @@ scale trough {
 
 scale highlight {
   background-image: none;
-  background-color: @aperture_accent;
+  background-color: @aperture_blue;
   border-radius: 9999px;
 }
 

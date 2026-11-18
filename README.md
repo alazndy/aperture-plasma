@@ -1,6 +1,6 @@
 # Aperture — KDE Plasma 6 global theme
 
-Near-black layered surfaces, warm orange (`#FF7A1A`) and logo blue (`#2AA7EA`). One look for the whole desktop:
+Near-black layered surfaces, warm orange (`#FF7A1A`) for primary actions and selection, blue (`#2AA7EA`) for controls and links. One look for the whole desktop:
 colors, fonts, Plasma style, application style, GTK, wallpaper, lock screen, splash, terminal and editor.
 
 ![preview](assets/preview.png)
@@ -13,8 +13,8 @@ colors, fonts, Plasma style, application style, GTK, wallpaper, lock screen, spl
 |---|---|
 | Color scheme | `Aperture.colors`: `#0B0B0D` window, `#0C0C0F` view, `#FF7A1A` selection, blue focus and links |
 | Plasma style | solid near-black panels, popups and notifications; no outline |
-| Application style | Kvantum theme `Aperture` (based on KvFlat), flat controls with a neutral focus edge |
-| GTK 3 / GTK 4 | flat, borderless solid surfaces with orange accent fills instead of outlines (`gtk/aperture.css`) |
+| Application style | Kvantum theme `Aperture` (based on KvFlat), flat controls; orange toggles, blue checks, sliders and progress |
+| GTK 3 / GTK 4 | flat, borderless solid surfaces; orange selection and primary action, blue toggles, checks, switches, sliders and progress (`gtk/aperture.css`) |
 | Fonts | Noto Sans 10 (UI), Noto Sans Mono 10 (fixed) |
 | Wallpaper | static wallpaper for the desktop, plus an animated wallpaper plugin for the lock screen |
 | Lock screen | `org.aperture.animated`: breathing logo, ripples, glow that drifts from orange to blue |
